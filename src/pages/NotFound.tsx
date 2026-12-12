@@ -1,14 +1,10 @@
 import { useLocation, Link } from "react-router-dom";
-import { useEffect } from "react";
 import Layout from "@/components/Layout";
 import Seo from "@/components/Seo";
+import LinenTag from "@/components/LinenTag";
 
 const NotFound = () => {
   const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
 
   return (
     <Layout>
@@ -18,15 +14,19 @@ const NotFound = () => {
         path={location.pathname}
         noIndex
       />
-      <main className="flex min-h-[60vh] items-center justify-center bg-muted">
-        <div className="text-center px-4">
-          <h1 className="mb-4 text-4xl font-bold">Page not found</h1>
-          <p className="mb-6 text-xl text-muted-foreground">
-            That URL is not a Clinova page.
-          </p>
-          <Link to="/" className="text-primary underline hover:text-primary/90">
-            Return to Home
-          </Link>
+      <main className="bg-white py-24 sm:py-32">
+        <div className="wrap flex flex-col items-start gap-10 sm:flex-row sm:items-center">
+          <LinenTag code="red" className="[--tag-w:6rem]" style={{ minHeight: "9rem", transform: "rotate(-4deg)" }}>
+            <span className="text-3xl font-black tabular-nums">404</span>
+          </LinenTag>
+          <div>
+            <h1 className="text-4xl font-black text-navy sm:text-6xl">This one went missing in the wash</h1>
+            <p className="mt-4 text-lg text-navy/80">There's no page at that address.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/" className="btn-navy">Back to the home page</Link>
+              <Link to="/contact" className="btn-outline">Contact us</Link>
+            </div>
+          </div>
         </div>
       </main>
     </Layout>

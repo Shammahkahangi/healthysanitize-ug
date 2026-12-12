@@ -5,6 +5,7 @@ import TagRail from "@/components/TagRail";
 import { FACILITY_TYPES } from "@/lib/content";
 import { SITE_PHONES } from "@/lib/site";
 import { formatPhone } from "@/lib/format";
+import heroPhoto from "@/assets/photos/hero-laundry.webp";
 
 const Hero = () => {
   const navigate = useNavigate();
@@ -25,14 +26,26 @@ const Hero = () => {
       <div className="wrap">
         <TagRail />
 
-        <div className="mt-7 sm:mt-10 lg:mt-12">
-          <h1 className="max-w-[17ch] text-[2.35rem] font-black leading-[0.98] tracking-[-0.035em] text-navy sm:text-6xl lg:text-[6rem]">
-            Soiled linen out. Sealed, clean linen back.
-          </h1>
-          <p className="mt-5 max-w-[64ch] text-[1.0625rem] text-navy/80 sm:mt-6 sm:text-xl">
-            A medical-grade hospital laundry in Kampala, open 24 hours. We collect from hospitals, clinics and
-            hotels across Uganda and return your linen inspected and sealed.
-          </p>
+        <div className="mt-7 grid gap-10 sm:mt-10 lg:mt-12 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-12">
+          <div>
+            <h1 className="max-w-[17ch] text-[2.35rem] font-black leading-[0.98] tracking-[-0.035em] text-navy sm:text-6xl lg:text-[3.9rem] xl:text-[4.6rem]">
+              Soiled linen out. Sealed, clean linen back.
+            </h1>
+            <p className="mt-5 max-w-[60ch] text-[1.0625rem] text-navy/80 sm:mt-6 sm:text-xl">
+              A medical-grade hospital laundry in Kampala, open 24 hours. We collect from hospitals, clinics and
+              hotels across Uganda and return your linen inspected and sealed.
+            </p>
+          </div>
+          <div className="photo-tag tag-drop hidden lg:block">
+            <img
+              src={heroPhoto}
+              alt="A row of front-load industrial washing machines in a clean laundry room"
+              className="aspect-[4/3] w-full object-cover"
+              width={1800}
+              height={1200}
+              fetchPriority="high"
+            />
+          </div>
         </div>
 
         <div className="mt-7 grid gap-4 sm:mt-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
@@ -87,6 +100,17 @@ const Hero = () => {
             </a>
           ))}
         </div>
+        </div>
+
+        <div className="photo-tag tag-drop mt-10 lg:hidden">
+          <img
+            src={heroPhoto}
+            alt="A row of front-load industrial washing machines in a clean laundry room"
+            className="aspect-[16/10] w-full object-cover"
+            width={1800}
+            height={1200}
+            loading="lazy"
+          />
         </div>
       </div>
     </section>

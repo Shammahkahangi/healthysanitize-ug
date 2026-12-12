@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import LinenTag from "@/components/LinenTag";
 import { CODE_LABEL, Code, STEPS } from "@/lib/content";
+import collectPhoto from "@/assets/photos/collect-sacks.webp";
+import washPhoto from "@/assets/photos/wash-machines.webp";
+import finishPhoto from "@/assets/photos/finish-towels.webp";
+import sealedPhoto from "@/assets/photos/sealed-garments.webp";
 
 const BAND: Record<Code, string> = {
   red: "bg-code-red",
@@ -16,6 +20,31 @@ const LEGEND: { code: Code; text: string }[] = [
   { code: "white", text: "Inspected and finished" },
   { code: "green", text: "Sealed, clean and delivered" },
 ];
+
+const PHOTOS: { code: Code; src: string; alt: string; span: string; caption: string }[] = [
+  { code: "red", src: collectPhoto, alt: "Large sacks of linen piled up for collection", span: "xl:col-span-1", caption: "Collected and sorted" },
+  { code: "yellow", src: washPhoto, alt: "A long row of industrial washing machines", span: "xl:col-span-2", caption: "Washed and disinfected" },
+  { code: "white", src: finishPhoto, alt: "A stack of clean, folded white towels", span: "xl:col-span-2", caption: "Inspected and folded" },
+  { code: "green", src: sealedPhoto, alt: "Clean garments sealed in plastic covers on a rail", span: "xl:col-span-2", caption: "Sealed and sent back" },
+];
+
+/** Four photos, one per code colour; on wide screens they sit over their stretch of the band. */
+export const CyclePhotos = ({ className = "" }: { className?: string }) => (
+  <div className={`grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-7 xl:gap-0 ${className}`}>
+    {PHOTOS.map((p) => (
+      <figure key={p.code} className={`${p.span} xl:pr-3 xl:last:pr-0`}>
+        <img
+          src={p.src}
+          alt={p.alt}
+          loading="lazy"
+          className="aspect-[4/3] w-full rounded-t object-cover xl:aspect-auto xl:h-52"
+        />
+        <div className={`h-2 ${BAND[p.code]}`} />
+        <figcaption className="mt-2 text-[0.9rem] font-semibold text-navy/80">{p.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+);
 
 /** Home: the cycle as one continuous colour band, read left to right. */
 export const CycleBand = () => (
@@ -35,7 +64,9 @@ export const CycleBand = () => (
         </ul>
       </div>
 
-      <ol className="mt-14 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 xl:gap-y-0">
+      <CyclePhotos className="mt-14" />
+
+      <ol className="mt-12 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 xl:gap-y-0">
         {STEPS.map((s, i) => (
           <li key={s.id} className="flex flex-col">
             <div className={`h-3 ${BAND[s.code]} ${i === 0 ? "xl:rounded-l" : ""} ${i === 6 ? "xl:rounded-r" : ""}`} />
@@ -71,6 +102,8 @@ export const CycleSteps = () => (
         Seven steps, the same for both models. The colour tells you where your linen is: red when it leaves
         the ward, green when it comes back.
       </p>
+
+      <CyclePhotos className="mt-12" />
 
       <ol className="mt-14 border-t-2 border-navy">
         {STEPS.map((s, i) => (

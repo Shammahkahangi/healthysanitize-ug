@@ -252,6 +252,28 @@
   .tag-green {
     background: hsl(var(--code-green));
   }
+  /* a photo cut like a linen tag: chamfered top corners and a punched eyelet */
+  .photo-tag {
+    position: relative;
+  }
+  .photo-tag > img {
+    display: block;
+    border-radius: 0 0 0.3rem 0.3rem;
+    clip-path: polygon(9% 0, 91% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
+  }
+  .photo-tag::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 0 0 0.25rem hsl(var(--navy-deep) / 0.85);
+  }
+
   /* soft drop under a hanging tag (clip-path cuts box-shadow, so filter the wrapper) */
   .tag-drop {
     filter: drop-shadow(0 4px 5px hsl(var(--navy-deep) / 0.18));

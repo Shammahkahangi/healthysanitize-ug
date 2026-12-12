@@ -1,33 +1,50 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { AUDIENCES } from "@/lib/content";
+import hospitalPhoto from "@/assets/photos/hospital-ward.webp";
+import clinicPhoto from "@/assets/photos/clinic-reception.webp";
+import hotelPhoto from "@/assets/photos/hotel-room.webp";
+
+const AUDIENCE_PHOTOS: Record<string, { src: string; alt: string }> = {
+  Hospitals: { src: hospitalPhoto, alt: "A hospital ward with made beds" },
+  "Clinics and medical centres": { src: clinicPhoto, alt: "A bright clinic reception area" },
+  "Hotels and lodges": { src: hotelPhoto, alt: "A hotel bedroom with a freshly made bed" },
+};
 
 /** Home: who Clinova washes for, and the company in one paragraph. */
 export const WhoWeServe = () => (
   <section className="bg-white py-20 sm:py-28" aria-labelledby="who-title">
-    <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-      <div>
+    <div className="wrap">
+      <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-14">
         <h2 id="who-title" className="text-4xl font-black text-navy sm:text-5xl">
           Built for hospital linen first
         </h2>
-        <p className="mt-6 max-w-[52ch] text-lg text-navy/80">
-          Clinova is the healthcare laundry arm of M&amp;T Cleaners Limited. We process linen to a
-          medical-grade standard so clinical teams spend their time on patients, not on chasing sheets.
-        </p>
-        <Link
-          to="/about"
-          className="mt-8 inline-flex items-center gap-2 font-display font-bold text-navy underline decoration-code-green decoration-2 hover:decoration-navy"
-        >
-          More about Clinova
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        <div>
+          <p className="max-w-[52ch] text-lg text-navy/80">
+            Clinova is the healthcare laundry arm of M&amp;T Cleaners Limited. We process linen to a
+            medical-grade standard so clinical teams spend their time on patients, not on chasing sheets.
+          </p>
+          <Link
+            to="/about"
+            className="mt-5 inline-flex items-center gap-2 font-display font-bold text-navy underline decoration-code-green decoration-2 hover:decoration-navy"
+          >
+            More about Clinova
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
-      <ul className="border-t-2 border-navy">
+      <ul className="mt-14 grid gap-x-8 gap-y-12 border-t-2 border-navy pt-10 md:grid-cols-3">
         {AUDIENCES.map((a) => (
-          <li key={a.title} className="grid gap-2 border-b border-navy/20 py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
-            <h3 className="text-2xl font-extrabold text-navy">{a.title}</h3>
-            <p className="text-lg text-navy/80">{a.detail}</p>
+          <li key={a.title}>
+            <img
+              src={AUDIENCE_PHOTOS[a.title].src}
+              alt={AUDIENCE_PHOTOS[a.title].alt}
+              loading="lazy"
+              className="aspect-[4/3] w-full rounded object-cover"
+            />
+            <h3 className="mt-5 text-2xl font-extrabold text-navy">{a.title}</h3>
+            <p className="mt-2 text-lg text-navy/80">{a.detail}</p>
           </li>
         ))}
       </ul>
